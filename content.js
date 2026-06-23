@@ -2,13 +2,8 @@ const content = {
   nc: {
     ru: {
       faq: [
-        { q: "Что такое родстер?", a: "Двухместный автомобиль со съёмным верхом." },
-        { q: "Зимой в нём холодно ездить?", a: "Нет, при исправной печке и крыше ездить зимой комфортно." },
-        { q: "У него роторный двигатель?", a: "Нет. На NC ставились рядные 4-цилиндровые моторы 1.8 (MZR LF) и 2.0 (MZR LF-DE/LF-VE)." },
-        { q: "Он надёжный?", a: "Надёжность зависит от обслуживания. Серьёзных конструктивных болезней нет, машина достаточно надёжна и бюджетна в обслуживании." },
-        { q: "Какой ресурс двигателя?", a: "Ориентировочно 150 000–250 000 км при своевременном обслуживании." },
+        { q: "Какие двигатели ставились на NC?", a: "Рядные 4-цилиндровые: 1.8 (MZR LF) и 2.0 (MZR LF-DE/LF-VE). Ресурс ориентировочно 150 000–250 000 км при своевременном обслуживании." },
         { q: "Чем отличаются дорестайл и рестайлинги (NC1/NC2/NC3)?", a: "<b>NC1 (2005–2008)</b> — дорестайл, отличался бамперами, фарами и салоном. <b>NC2</b> — добавили круиз-контроль, изменили подвеску (кастор), кованый коленвал на МКПП, перепрошивку двигателя, доработали систему стабилизации и бортовой компьютер. <b>NC3 (2013)</b> — минимальные отличия от NC2: новый передний бампер, чёрная консоль, чёрные колпачки ступиц, пиротехническая защита пешехода." },
-        { q: "Какие версии продавались в России?", a: "Три версии: Base, Automatic и Sport — с разным уровнем оснащения." },
         { q: "Скрипит центральная защёлка крыши", a: "Лечится обслуживанием/смазкой механизма защёлки (есть руководства в сообществах)." },
         { q: "В салон попадает вода", a: "Чаще всего — негерметичные клипсы крыши; нужно их загерметизировать и прочистить дренажи." },
         { q: "Тугое переключение передач", a: "Помогает замена масла в механизме кулисы (селектора)." },
@@ -47,6 +42,20 @@ const content = {
             ["Грубой очистки", "CY01-13-ZE1 / LFB6-13-ZE1", "60 000–100 000 км"],
             ["Тонкой очистки", "N133-30-65 / LFG1-13-ZE0", "60 000–100 000 км"],
           ]},
+          { title: "Колёса и резина", columns: ["Параметр", "Значение"], rows: [
+            ["Резина (база, 16″)", "205/50 R16"],
+            ["Резина (Sport, 17″)", "205/45 R17"],
+            ["Диски", "16×6.5J / 17×7J"],
+            ["Разболтовка (PCD)", "5×114.3"],
+            ["Ступичное отверстие", "67.1 мм"],
+            ["Вылет (ET)", "~45 (16″) / ~55 (17″)"],
+            ["Крепёж", "гайки M12×1.5"],
+          ]},
+          { title: "Антифриз и щётки стеклоочистителя", columns: ["Параметр", "Значение"], rows: [
+            ["Антифриз", "Mazda FL22 Long Life (премикс 55/45)"],
+            ["Объём системы охлаждения", "~7.5 л"],
+            ["Щётки (водитель / пассажир)", "450 мм (18″) / 450 мм (18″)"],
+          ]},
         ],
       },
       links: [
@@ -63,13 +72,8 @@ const content = {
     },
     en: {
       faq: [
-        { q: "What is a roadster?", a: "A two-seat car with a removable/folding top." },
-        { q: "Is it cold to drive in winter?", a: "No — with a working heater and roof it is comfortable in winter." },
-        { q: "Does it have a rotary engine?", a: "No. The NC uses inline-4 MZR engines: 1.8 (LF) and 2.0 (LF-DE/LF-VE)." },
-        { q: "Is it reliable?", a: "Reliability depends on maintenance. There are no major design flaws; the car is reasonably reliable and cheap to maintain." },
-        { q: "What is the engine lifespan?", a: "Roughly 150,000–250,000 km with timely maintenance." },
+        { q: "Which engines did the NC use?", a: "Inline-4 MZR engines: 1.8 (LF) and 2.0 (LF-DE/LF-VE). Lifespan roughly 150,000–250,000 km with timely maintenance." },
         { q: "Differences between pre-facelift and facelifts (NC1/NC2/NC3)?", a: "<b>NC1 (2005–2008)</b> — pre-facelift; differed in bumpers, lights and interior. <b>NC2</b> — added cruise control, revised suspension (caster), forged crankshaft on manuals, engine remap, improved stability system and trip computer. <b>NC3 (2013)</b> — minor changes vs NC2: new front bumper, black console, black hub caps, pyrotechnic pedestrian protection." },
-        { q: "Which versions were sold in Russia?", a: "Three: Base, Automatic and Sport, with different equipment levels." },
         { q: "The roof centre latch squeaks", a: "Fixed by servicing/lubricating the latch mechanism (guides available in the community)." },
         { q: "Water gets into the cabin", a: "Usually leaking roof clips; reseal them and clean the drains." },
         { q: "Stiff gear shifting", a: "Replacing the oil in the shifter (selector) mechanism helps." },
@@ -108,6 +112,20 @@ const content = {
             ["Coarse", "CY01-13-ZE1 / LFB6-13-ZE1", "60,000–100,000 km"],
             ["Fine", "N133-30-65 / LFG1-13-ZE0", "60,000–100,000 km"],
           ]},
+          { title: "Wheels & tyres", columns: ["Parameter", "Value"], rows: [
+            ["Tyres (base, 16″)", "205/50 R16"],
+            ["Tyres (Sport, 17″)", "205/45 R17"],
+            ["Wheels", "16×6.5J / 17×7J"],
+            ["Bolt pattern (PCD)", "5×114.3"],
+            ["Centre bore", "67.1 mm"],
+            ["Offset (ET)", "~45 (16″) / ~55 (17″)"],
+            ["Fasteners", "M12×1.5 nuts"],
+          ]},
+          { title: "Coolant & wiper blades", columns: ["Parameter", "Value"], rows: [
+            ["Coolant", "Mazda FL22 Long Life (55/45 premix)"],
+            ["Cooling system capacity", "~7.5 L"],
+            ["Wipers (driver / passenger)", "450 mm (18″) / 450 mm (18″)"],
+          ]},
         ],
       },
       links: [
@@ -135,7 +153,6 @@ const content = {
         { q: "Стук в задней подвеске", a: "На ранних ND1 — стук сзади из-за того, что верхние витки пружины бились друг о друга на больших неровностях. Mazda устранила это резиновыми проставками между витками." },
         { q: "Износ кожи сидений", a: "Кожаные сиденья на ND склонны к трещинам и потёртостям на боковинах уже при небольшом пробеге — качество кожи среднее." },
         { q: "Протирается мягкая крыша", a: "Мягкий верх на многих машинах трётся о рычаги механизма и повреждает ткань из-за избыточных производственных допусков." },
-        { q: "Надёжен ли ND?", a: "В целом да. И ND1, и ND2 спокойно проходят 200 000+ миль. Consumer Reports и RepairPal дают высокие оценки надёжности." },
       ],
       service: {
         intro: "Регламент и расходники для Mazda MX-5 ND (Skyactiv-G 1.5 и 2.0).",
@@ -155,9 +172,19 @@ const content = {
             ["Редуктор", "GL-5 75W-90", "по регламенту"],
             ["АКПП (6-ст.)", "Mazda ATF FZ", "по регламенту"],
           ]},
-          { title: "Тормоза и прочее", columns: ["Параметр", "Значение"], rows: [
+          { title: "Колёса и резина", columns: ["Параметр", "Значение"], rows: [
+            ["Резина (1.5, 16″)", "195/50 R16"],
+            ["Резина (2.0/Sport, 17″)", "205/45 R17"],
+            ["Диски", "16×6.5J / 17×7J"],
+            ["Разболтовка (PCD)", "4×100"],
+            ["Ступичное отверстие", "54.1 мм"],
+            ["Вылет (ET)", "+45"],
+            ["Крепёж", "гайки M12×1.5"],
+          ]},
+          { title: "Тормоза, антифриз и щётки", columns: ["Параметр", "Значение"], rows: [
             ["Тормозная жидкость", "DOT 3 или DOT 4, замена раз в 2 года"],
-            ["Антифриз", "Mazda FL22 (long life)"],
+            ["Антифриз", "Mazda FL22 Long Life, ~6 л"],
+            ["Щётки (водитель / пассажир)", "450 мм (18″) / 450 мм (18″)"],
             ["Двигатели", "Skyactiv-G 1.5 (1496 см³) / 2.0 (1998 см³)"],
           ]},
         ],
@@ -185,7 +212,6 @@ const content = {
         { q: "Knock from the rear suspension", a: "Early ND1 cars had a rear clunk caused by the top coils of the spring hitting each other over big bumps. Mazda fixed it with rubber insulators between the coils." },
         { q: "Seat leather wear", a: "ND leather seats tend to crack and scuff on the bolsters at low mileage — leather quality is considered below average." },
         { q: "Soft top chafing", a: "On many cars the soft top rubs against the mechanism arms and damages the fabric, due to wide manufacturing tolerances." },
-        { q: "Is the ND reliable?", a: "Generally yes. Both ND1 and ND2 comfortably exceed 200,000 miles. Consumer Reports and RepairPal rate its reliability highly." },
       ],
       service: {
         intro: "Maintenance and consumables for the Mazda MX-5 ND (Skyactiv-G 1.5 and 2.0).",
@@ -205,9 +231,19 @@ const content = {
             ["Differential", "GL-5 75W-90", "per schedule"],
             ["Automatic (6-spd)", "Mazda ATF FZ", "per schedule"],
           ]},
-          { title: "Brakes & other", columns: ["Parameter", "Value"], rows: [
+          { title: "Wheels & tyres", columns: ["Parameter", "Value"], rows: [
+            ["Tyres (1.5, 16″)", "195/50 R16"],
+            ["Tyres (2.0/Sport, 17″)", "205/45 R17"],
+            ["Wheels", "16×6.5J / 17×7J"],
+            ["Bolt pattern (PCD)", "4×100"],
+            ["Centre bore", "54.1 mm"],
+            ["Offset (ET)", "+45"],
+            ["Fasteners", "M12×1.5 nuts"],
+          ]},
+          { title: "Brakes, coolant & wipers", columns: ["Parameter", "Value"], rows: [
             ["Brake fluid", "DOT 3 or DOT 4, replace every 2 years"],
-            ["Coolant", "Mazda FL22 (long life)"],
+            ["Coolant", "Mazda FL22 Long Life, ~6 L"],
+            ["Wipers (driver / passenger)", "450 mm (18″) / 450 mm (18″)"],
             ["Engines", "Skyactiv-G 1.5 (1496 cc) / 2.0 (1998 cc)"],
           ]},
         ],
