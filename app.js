@@ -38,7 +38,7 @@ function sectionHead(k, t) {
 
 function renderFaq(items = [], t) {
   const body = items.map((it) =>
-    `<details class="faq" open><summary>${esc(it.q)}</summary><div class="faq-a">${it.a}</div></details>`
+    `<div class="faq-card"><div class="faq-q">${esc(it.q)}</div><div class="faq-a">${it.a}</div></div>`
   ).join("");
   return `<section id="faq">${sectionHead("faq", t)}<div class="faq-grid">${body}</div></section>`;
 }

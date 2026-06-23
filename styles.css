@@ -63,25 +63,15 @@ h2{
 h3{font-size:16px;color:var(--text);margin:24px 0 8px;font-weight:700}
 .intro{color:var(--muted);margin:0 0 16px}
 
-/* ---------- FAQ ---------- */
+/* ---------- FAQ (fixed cards) ---------- */
 .faq-grid{column-count:3;column-gap:14px}
-details.faq{
+.faq-card{
   break-inside:avoid;-webkit-column-break-inside:avoid;
   background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
-  margin:0 0 14px;padding:2px 16px;transition:border-color .15s;
+  margin:0 0 14px;padding:14px 16px;
 }
-details.faq[open]{border-color:#d7dadf}
-details.faq summary{
-  cursor:pointer;font-weight:700;font-size:14px;line-height:1.4;padding:11px 22px 11px 0;
-  list-style:none;position:relative;
-}
-details.faq summary::-webkit-details-marker{display:none}
-details.faq summary::after{
-  content:"+";position:absolute;right:0;top:11px;
-  font-size:17px;font-weight:400;color:var(--accent);transition:transform .2s;
-}
-details.faq[open] summary::after{content:"−"}
-.faq-a{padding:9px 0 11px;font-size:13.5px;color:#2b2f36;border-top:1px solid var(--border)}
+.faq-q{font-weight:700;font-size:14px;line-height:1.4;color:var(--text)}
+.faq-a{margin-top:9px;padding-top:9px;font-size:13.5px;color:#2b2f36;border-top:1px solid var(--border)}
 .faq-a b{color:var(--text)}
 
 /* ---------- Tables ---------- */
