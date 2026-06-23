@@ -1,6 +1,3 @@
-import { content } from "./content.js";
-import { ui } from "./i18n.js";
-
 const KEYS = { body: "mx5.body", lang: "mx5.lang" };
 const DEFAULTS = { body: "nc", lang: "ru" };
 
@@ -9,8 +6,8 @@ let state = {
   lang: localStorage.getItem(KEYS.lang) || DEFAULTS.lang,
 };
 
-export function getState() { return { ...state }; }
-export function setState(patch) {
+function getState() { return { ...state }; }
+function setState(patch) {
   state = { ...state, ...patch };
   if (patch.body) localStorage.setItem(KEYS.body, patch.body);
   if (patch.lang) localStorage.setItem(KEYS.lang, patch.lang);

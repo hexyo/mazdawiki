@@ -1,4 +1,4 @@
-export const ui = {
+const ui = {
   ru: {
     tagline: "База знаний по Mazda MX-5",
     nav: { faq: "FAQ", service: "Техобслуживание", links: "Полезные сайты", manuals: "Мануалы" },

@@ -1,4 +1,4 @@
-export const content = {
+const content = {
   nc: {
     ru: {
       faq: [
