@@ -346,6 +346,7 @@ const content = {
         { q: "Чем отличаются ND1 и ND2?", a: "ND1 (2016–2018) и ND2 (2019–2023+). На ND2 мотор 2.0 получил 184 л.с., поднятые обороты, телескопическую регулировку руля и доработки. ND2 в целом считается чуть надёжнее." },
         { q: "Что нового в ND3 (рестайлинг 2024)?", a: "Обновление 2024 г.: асимметричный самоблок (только МКПП), режим стабилизации DSC-Track, перенастроенный электроусилитель руля, мультимедиа 8.8″ (USB-C, беспроводной CarPlay/Android Auto), радарный круиз-контроль, новые LED-фары и фонари, новый блок управления (PCU). KPC появился ещё на ND2.5 (2022)." },
         { q: "Brembo и не-Brembo тормоза — в чём разница?", a: "Передний Brembo-суппорт — 4-поршневой (входит в пакет BBS/Brembo/Recaro, штатно на RF Club); у не-Brembo — однопоршневой. Диаметр переднего диска одинаковый — 280 мм (на 2.0), отличается только конструкция вентиляции. У 1.5 диски меньше — 258 мм спереди. Гоночный кит BBR — 310 мм." },
+        { q: "Что такое KPC (Kinematic Posture Control)?", a: "Штатная система с 2022 г. (ND2.5): в повороте кратковременно подтормаживает внутреннее заднее колесо, снижая крен и стабилизируя кузов без жёстких стабилизаторов. Реализована программно, доработок не требует." },
         { q: "Что такое RF?", a: "Retractable Fastback — версия с жёсткой складной крышей в стиле «тарга», в отличие от мягкого верха (soft-top)." },
         { q: "Какой мотор выбрать — 1.5 или 2.0?", a: "1.5 — очень отзывчивый и любит обороты. 2.0 ND1 делил коробку с 1.5 и считается менее удачным; 2.0 ND2 (184 л.с.) получил свою коробку. Рекомендуют 1.5 либо 2.0 ND2, а 2.0 ND1 — избегать." },
         { q: "Проблемы с коробкой передач", a: "На ранних ND (2015/2016) встречался брак термообработки шестерён 2-й и 3-й передач — внезапный выход из строя, менялось по гарантии. Также возможен износ синхронизаторов 2-й/3-й передач — слушайте хруст при тест-драйве." },
@@ -367,7 +368,6 @@ const content = {
           { title: "Большие тормоза", description: "StopTech Trophy, Wilwood — больше дисков/поршней, лучше отвод тепла для трека." },
           { title: "Лёгкие диски (4×100)", description: "RAYS 57DR, Enkei RPF1, Buddy Club — 17″ под разболтовку 4×100, улучшают отзывчивость." },
           { title: "Короткоходная кулиса", description: "CravenSpeed / Torque Solution — короче ход (~−30%), точнее переключения." },
-          { title: "KPC (Kinematic Posture Control)", description: "С 2022 (ND2.5): кратко подтормаживает внутреннее заднее колесо в повороте, снижает крен без жёстких стабилизаторов." },
         ],
       },
       service: {
@@ -437,6 +437,7 @@ const content = {
         { q: "ND1 vs ND2 — what's the difference?", a: "ND1 (2016–2018) and ND2 (2019–2023+). The ND2 2.0 gained 184 hp, a higher redline, telescoping steering and other tweaks. The ND2 is generally considered slightly more reliable." },
         { q: "What's new in the ND3 (2024 refresh)?", a: "2024 update: asymmetric LSD (manual only), DSC-Track stability mode, retuned electric power steering, 8.8″ infotainment (USB-C, wireless CarPlay/Android Auto), radar cruise control, new LED headlights/taillights and a new powertrain control unit. KPC arrived earlier on the ND2.5 (2022)." },
         { q: "Brembo vs non-Brembo brakes — what's the difference?", a: "The Brembo front caliper is a 4-piston fixed unit (part of the BBS/Brembo/Recaro package, standard on RF Club); non-Brembo is single-piston. Front rotor diameter is the same — 280 mm (on the 2.0); only the internal vane design differs. The 1.5 uses smaller 258 mm front rotors. The racing BBR kit is 310 mm." },
+        { q: "What is KPC (Kinematic Posture Control)?", a: "A factory system since 2022 (ND2.5): mid-corner it briefly brakes the inside rear wheel, reducing body roll and settling the car without stiffer sway bars. Software-based — needs no modification." },
         { q: "What is the RF?", a: "Retractable Fastback — a targa-style power hard top, as opposed to the soft top." },
         { q: "Which engine — 1.5 or 2.0?", a: "The 1.5 is eager and loves revs. The ND1 2.0 shared the 1.5's gearbox and is the weaker pick; the ND2 2.0 (184 hp) got its own. Buy the 1.5 or the ND2 2.0; avoid the ND1 2.0." },
         { q: "Gearbox problems", a: "Early ND (2015/2016) had faulty heat treatment on 2nd and 3rd gear teeth — sudden failure, replaced under warranty. Worn 2nd/3rd synchros are also possible; listen for grinding on a test drive." },
@@ -458,7 +459,6 @@ const content = {
           { title: "Big brake kit", description: "StopTech Trophy, Wilwood — bigger rotors/pistons, better heat dissipation for track." },
           { title: "Lightweight wheels (4×100)", description: "RAYS 57DR, Enkei RPF1, Buddy Club — 17″ in 4×100, sharpen response." },
           { title: "Short shifter", description: "CravenSpeed / Torque Solution — ~30% shorter throw, more precise shifts." },
-          { title: "KPC (Kinematic Posture Control)", description: "Since 2022 (ND2.5): briefly brakes the inside rear wheel mid-corner, cutting roll without stiffer bars." },
         ],
       },
       service: {
