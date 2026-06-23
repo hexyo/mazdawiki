@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MX-5 Wiki</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">MX-5 <span>Wiki</span></div>
+    <div class="switcher" id="body-switcher" role="group" aria-label="Кузов">
+      <button data-body="nc">NC</button>
+      <button data-body="nd">ND</button>
+    </div>
+    <nav class="mainnav" id="mainnav"></nav>
+    <div class="switcher" id="lang-switcher" role="group" aria-label="Language">
+      <button data-lang="en">EN</button>
+      <button data-lang="ru">RU</button>
+    </div>
+  </header>
+  <main id="app"></main>
+  <footer class="foot"><span id="foot-note"></span></footer>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
