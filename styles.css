@@ -97,6 +97,19 @@ a.card:hover{border-color:var(--accent);box-shadow:0 6px 20px rgba(163,11,30,.08
 .badge{background:var(--accent);color:#fff;font-size:10.5px;font-weight:700;padding:3px 9px;border-radius:999px;letter-spacing:.03em;text-transform:uppercase}
 .card.soon{background:var(--surface);opacity:.85}
 
+/* ---------- Parts (collapsible) ---------- */
+.parts-block{border:1px solid var(--border);border-radius:var(--radius);background:var(--surface)}
+.parts-block summary{
+  display:flex;align-items:center;gap:10px;cursor:pointer;list-style:none;
+  font-size:24px;font-weight:700;letter-spacing:-.02em;padding:16px 20px;
+}
+.parts-block summary::-webkit-details-marker{display:none}
+.parts-block summary::after{content:"▸";margin-left:auto;color:var(--accent);font-size:18px;transition:transform .2s}
+.parts-block[open] summary::after{transform:rotate(90deg)}
+.parts-hint{font-size:13px;font-weight:500;color:var(--muted);letter-spacing:0}
+.parts-body{padding:0 20px 18px}
+.parts-body h3:first-child{margin-top:6px}
+
 /* ---------- Footer ---------- */
 .foot{text-align:center;color:var(--muted);font-size:13.5px;padding:28px 24px;border-top:1px solid var(--border)}
 

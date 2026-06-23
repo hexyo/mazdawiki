@@ -70,10 +70,13 @@ const content = {
             ["Крепёж", "гайки M12×1.5"],
           ]},
           { title: "Антифриз и щётки стеклоочистителя", columns: ["Параметр", "Значение"], rows: [
-            ["Антифриз", "Mazda FL22 Long Life (премикс 55/45)"],
+            ["Антифриз", "Mazda FL22 Long Life (премикс 55/45); допустим аналог G12+"],
             ["Объём системы охлаждения", "~7.5 л"],
             ["Щётки (водитель / пассажир)", "450 мм (18″) / 450 мм (18″)"],
           ]},
+        ],
+      },
+      parts: { tables: [
           { title: "Партномера — двигатель и зажигание", columns: ["Деталь", "OEM Mazda", "Аналог"], rows: [
             ["Масляный фильтр", "SH01-14-302A", "MANN W712/73"],
             ["Воздушный фильтр", "LFG1-13-Z40", "MANN C30020"],
@@ -236,10 +239,13 @@ const content = {
             ["Fasteners", "M12×1.5 nuts"],
           ]},
           { title: "Coolant & wiper blades", columns: ["Parameter", "Value"], rows: [
-            ["Coolant", "Mazda FL22 Long Life (55/45 premix)"],
+            ["Coolant", "Mazda FL22 Long Life (55/45 premix); G12+ analog acceptable"],
             ["Cooling system capacity", "~7.5 L"],
             ["Wipers (driver / passenger)", "450 mm (18″) / 450 mm (18″)"],
           ]},
+        ],
+      },
+      parts: { tables: [
           { title: "Part numbers — engine & ignition", columns: ["Part", "OEM Mazda", "Analog"], rows: [
             ["Oil filter", "SH01-14-302A", "MANN W712/73"],
             ["Air filter", "LFG1-13-Z40", "MANN C30020"],
@@ -367,15 +373,19 @@ const content = {
       service: {
         intro: "Регламент и расходники для Mazda MX-5 ND (Skyactiv-G 1.5 и 2.0).",
         tables: [
+          { title: "Двигатели", columns: ["Двигатель", "Объём", "Мощность"], rows: [
+            ["Skyactiv-G 1.5 (P5)", "1496 см³", "131 л.с."],
+            ["Skyactiv-G 2.0 (PE)", "1998 см³", "160 л.с. (ND1) / 184 л.с. (ND2+)"],
+          ]},
           { title: "Моторное масло", columns: ["Параметр", "Значение"], rows: [
             ["Тип", "0W-20 (рекоменд. Mazda; допускается 5W-30)"],
             ["Объём с фильтром", "~4.3 л"],
-            ["Интервал", "по индикатору / мануалу — 12 000 км или 12 мес; при интенсивной эксплуатации — каждые 5 000 км"],
+            ["Интервал", "по индикатору / мануалу — 12 000 км; при интенсивной эксплуатации — каждые 5 000 км"],
           ]},
-          { title: "Свечи зажигания", columns: ["Параметр", "Значение"], rows: [
-            ["Тип", "иридиевые (Skyactiv-G)"],
-            ["Интервал", "~120 000 км / 75 000 миль"],
-            ["Важно", "не чистить иридиевые свечи металлической щёткой"],
+          { title: "Свечи зажигания", columns: ["Двигатель", "Свеча (OEM Mazda / NGK / Denso)", "Интервал"], rows: [
+            ["1.5 (P5)", "Mazda PE5R-18-110 · NGK ILKAR7L11 · Denso IXEH22TT", "~120 000 км"],
+            ["2.0 (PE)", "Mazda PE5S-18-110 · NGK ILKAR7L11 · Denso ZC20HPR11", "~120 000 км"],
+            ["Зазор / важно", "0.9–1.1 мм; иридиевые не чистить металлической щёткой", "—"],
           ]},
           { title: "Трансмиссия", columns: ["Узел", "Жидкость", "Примечание"], rows: [
             ["МКПП (6-ст.)", "Mazda MTF 75W-90 / эквивалент GL-4", "по регламенту"],
@@ -396,7 +406,6 @@ const content = {
             ["Тормозная жидкость", "DOT 3 или DOT 4, замена раз в 2 года"],
             ["Антифриз", "Mazda FL22 Long Life, ~6 л"],
             ["Щётки (водитель / пассажир)", "450 мм (18″) / 450 мм (18″)"],
-            ["Двигатели", "Skyactiv-G 1.5 (1496 см³) / 2.0 (1998 см³)"],
           ]},
         ],
       },
@@ -455,15 +464,19 @@ const content = {
       service: {
         intro: "Maintenance and consumables for the Mazda MX-5 ND (Skyactiv-G 1.5 and 2.0).",
         tables: [
+          { title: "Engines", columns: ["Engine", "Displacement", "Power"], rows: [
+            ["Skyactiv-G 1.5 (P5)", "1496 cc", "131 hp"],
+            ["Skyactiv-G 2.0 (PE)", "1998 cc", "160 hp (ND1) / 184 hp (ND2+)"],
+          ]},
           { title: "Engine oil", columns: ["Parameter", "Value"], rows: [
             ["Type", "0W-20 (Mazda recommended; 5W-30 acceptable)"],
             ["Capacity with filter", "~4.3 L"],
-            ["Interval", "per indicator / manual — 12,000 km or 12 months; under hard use — every 5,000 km"],
+            ["Interval", "per indicator / manual — 12,000 km; under hard use — every 5,000 km"],
           ]},
-          { title: "Spark plugs", columns: ["Parameter", "Value"], rows: [
-            ["Type", "iridium (Skyactiv-G)"],
-            ["Interval", "~120,000 km / 75,000 mi"],
-            ["Note", "do not clean iridium plugs with a wire brush"],
+          { title: "Spark plugs", columns: ["Engine", "Plug (OEM Mazda / NGK / Denso)", "Interval"], rows: [
+            ["1.5 (P5)", "Mazda PE5R-18-110 · NGK ILKAR7L11 · Denso IXEH22TT", "~120,000 km"],
+            ["2.0 (PE)", "Mazda PE5S-18-110 · NGK ILKAR7L11 · Denso ZC20HPR11", "~120,000 km"],
+            ["Gap / note", "0.9–1.1 mm; do not clean iridium plugs with a wire brush", "—"],
           ]},
           { title: "Transmission", columns: ["Unit", "Fluid", "Note"], rows: [
             ["Manual (6-spd)", "Mazda MTF 75W-90 / GL-4 equivalent", "per schedule"],
@@ -484,7 +497,6 @@ const content = {
             ["Brake fluid", "DOT 3 or DOT 4, replace every 2 years"],
             ["Coolant", "Mazda FL22 Long Life, ~6 L"],
             ["Wipers (driver / passenger)", "450 mm (18″) / 450 mm (18″)"],
-            ["Engines", "Skyactiv-G 1.5 (1496 cc) / 2.0 (1998 cc)"],
           ]},
         ],
       },

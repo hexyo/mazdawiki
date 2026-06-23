@@ -25,16 +25,29 @@ function syncActive() {
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) =>
   ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
-const ICONS = { service: "📋", tuning: "🛠️", shops: "🛒", links: "🔗", manuals: "📚", faq: "⁉️" };
-const ORDER = ["service", "tuning", "shops", "links", "manuals", "faq"];
+const ICONS = { service: "📋", parts: "🔧", tuning: "🛠️", shops: "🛒", links: "🔗", manuals: "📚", faq: "⁉️" };
+const ORDER = ["service", "parts", "tuning", "shops", "links", "manuals", "faq"];
 
-function renderNav(t) {
-  return ORDER
+function hasSection(c, k) {
+  if (k === "service") return !!(c.service && (c.service.tables || []).length);
+  if (k === "parts") return !!(c.parts && (c.parts.tables || []).length);
+  if (k === "tuning") return !!(c.tuning && (c.tuning.mods || []).length);
+  return (c[k] || []).length > 0; // shops, links, manuals, faq
+}
+
+function renderNav(t, c) {
+  return ORDER.filter((k) => hasSection(c, k))
     .map((k) => `<a href="#${k}"><span class="nav-ic">${ICONS[k]}</span>${esc(t.nav[k])}</a>`).join("");
 }
 
 function sectionHead(k, t) {
   return `<h2><span class="sec-ic">${ICONS[k]}</span>${esc(t.sections[k])}</h2>`;
+}
+
+function tableHtml(tb) {
+  const head = `<tr>${tb.columns.map((c) => `<th>${esc(c)}</th>`).join("")}</tr>`;
+  const rows = (tb.rows || []).map((r) => `<tr>${r.map((c) => `<td>${esc(c)}</td>`).join("")}</tr>`).join("");
+  return `<h3>${esc(tb.title)}</h3><div class="table-wrap"><table><thead>${head}</thead><tbody>${rows}</tbody></table></div>`;
 }
 
 function renderFaq(items = [], t) {
@@ -46,12 +59,17 @@ function renderFaq(items = [], t) {
 
 function renderService(data = {}, t) {
   const intro = data.intro ? `<p class="intro">${esc(data.intro)}</p>` : "";
-  const tables = (data.tables || []).map((tb) => {
-    const head = `<tr>${tb.columns.map((c) => `<th>${esc(c)}</th>`).join("")}</tr>`;
-    const rows = tb.rows.map((r) => `<tr>${r.map((c) => `<td>${esc(c)}</td>`).join("")}</tr>`).join("");
-    return `<h3>${esc(tb.title)}</h3><div class="table-wrap"><table><thead>${head}</thead><tbody>${rows}</tbody></table></div>`;
-  }).join("");
+  const tables = (data.tables || []).map(tableHtml).join("");
   return `<section id="service">${sectionHead("service", t)}${intro}${tables}</section>`;
+}
+
+function renderParts(data = {}, t) {
+  const tables = (data.tables || []);
+  if (!tables.length) return "";
+  const body = tables.map(tableHtml).join("");
+  return `<section id="parts"><details class="parts-block">
+      <summary><span class="sec-ic">${ICONS.parts}</span>${esc(t.sections.parts)}<span class="parts-hint">${esc(t.partsHint)}</span></summary>
+      <div class="parts-body">${body}</div></details></section>`;
 }
 
 function renderLinks(items = [], t) {
@@ -99,11 +117,11 @@ function render() {
   syncActive();
   const t = ui[state.lang];
   const c = (content[state.body] && content[state.body][state.lang]) || {};
-  document.getElementById("mainnav").innerHTML = renderNav(t);
+  document.getElementById("mainnav").innerHTML = renderNav(t, c);
   document.getElementById("tagline").textContent = t.tagline;
   document.getElementById("foot-note").textContent = t.footer;
   document.getElementById("app").innerHTML =
-    renderService(c.service, t) + renderTuning(c.tuning, t) + renderShops(c.shops, t) +
+    renderService(c.service, t) + renderParts(c.parts, t) + renderTuning(c.tuning, t) + renderShops(c.shops, t) +
     renderLinks(c.links, t) + renderManuals(c.manuals, t) + renderFaq(c.faq, t);
 }
 
