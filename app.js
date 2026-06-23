@@ -28,7 +28,7 @@ const esc = (s) => String(s).replace(/[&<>"]/g, (c) =>
 const ICONS = { faq: "⁉️", service: "📋", links: "🔗", manuals: "📚" };
 
 function renderNav(t) {
-  return ["faq", "service", "links", "manuals"]
+  return ["service", "links", "manuals", "faq"]
     .map((k) => `<a href="#${k}"><span class="nav-ic">${ICONS[k]}</span>${esc(t.nav[k])}</a>`).join("");
 }
 
@@ -82,7 +82,7 @@ function render() {
   document.getElementById("tagline").textContent = t.tagline;
   document.getElementById("foot-note").textContent = t.footer;
   document.getElementById("app").innerHTML =
-    renderFaq(c.faq, t) + renderService(c.service, t) + renderLinks(c.links, t) + renderManuals(c.manuals, t);
+    renderService(c.service, t) + renderLinks(c.links, t) + renderManuals(c.manuals, t) + renderFaq(c.faq, t);
 }
 
 document.getElementById("body-switcher").addEventListener("click", (e) => {
