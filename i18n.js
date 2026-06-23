@@ -11,8 +11,16 @@ const ui = {
       links: "Полезные сайты и сообщества",
       manuals: "Мануалы и документация",
     },
+    hero: {
+      kicker: "База знаний",
+      sub: {
+        nc: "Третье поколение (2005–2015).",
+        nd: "Четвёртое поколение (2015 — н.в.).",
+      },
+    },
     partsHint: "нажмите, чтобы раскрыть",
     soon: "Скоро",
+    footerRight: "обновлено 06.2026",
     footer: "Неофициальный фан-ресурс. Сделано по образцу swiftsport.ru.",
     externalNote: "↗ внешняя ссылка",
   },
@@ -28,8 +36,16 @@ const ui = {
       links: "Useful Sites & Communities",
       manuals: "Manuals & Documentation",
     },
+    hero: {
+      kicker: "Knowledge base",
+      sub: {
+        nc: "Third generation (2005–2015).",
+        nd: "Fourth generation (2015 — present).",
+      },
+    },
     partsHint: "click to expand",
     soon: "Soon",
+    footerRight: "updated 06.2026",
     footer: "Unofficial fan resource. Modeled after swiftsport.ru.",
     externalNote: "↗ external link",
   },

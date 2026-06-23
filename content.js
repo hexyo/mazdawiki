@@ -17,11 +17,10 @@ const content = {
         mods: [
           { title: "Прошивка ЭБУ (RomDrop)", url: "https://github.com/speepsio/romdrop", description: "Открытая прошивка блока управления MX-5 NC: корректировки топлива/УОЗ, удаление заслонок впуска и др. <a href='https://docs.google.com/document/d/1b4rhyg6aVLKPjBcbVLuTv8BVeTrC8zoHCeKqxaaMyYw' target='_blank' rel='noopener'>Инструкция по прошивке</a>." },
           { title: "Свап 2.5 L5-VE", url: "https://nasaspeed.news/tech/engine/as-complete-as-possible-how-to-do-an-mx-5-2-5-swap/", description: "Установка 2.5 L5-VE (Mazda3/6, Ford) вместо 2.0 — та же семья MZR. Прирост момента ~+30% (~167 против 139 lb-ft), N/A-тюнинг до ~200 л.с. Нужно: перенести масляный поддон, кронштейны подушек и шкив коленвала с 2.0, перепрошить ЭБУ. Родное сцепление подходит." },
-          { title: "Выхлоп (хедер + cat-back)", description: "Полный выпуск даёт ~+10–15 л.с. и снижает вес." },
+          { title: "Спортивная резина", description: "Yokohama Advan A052, Michelin Pilot Sport 4/5 — наибольший прирост в управляемости на единицу затрат." },
           { title: "Лёгкие диски 17″", description: "Сток тяжёлый; лёгкие 17×7–8 (часто от RX-7/RX-8) заметно улучшают отзывчивость." },
-          { title: "Спортивная резина", description: "Yokohama AD08R, Hankook RS4 — наибольший прирост в управляемости на единицу затрат." },
-          { title: "Койловеры / подвеска", description: "Замена мягкой стоковой геометрии на трековую (KONI, Bilstein, койловеры)." },
-          { title: "Полиуретановые сайлентблоки", description: "Повышают жёсткость и точность реакций подвески." },
+          { title: "Выхлоп (хедер + cat-back)", description: "Полный выпуск даёт ~+10–15 л.с. и снижает вес." },
+          { title: "Койловеры / подвеска", description: "Замена мягкой стоковой подвески на регулируемую. По бюджету/качеству: Öhlins > AST > BC Racing." },
           { title: "Распорки кузова", description: "Снижают кручение кузова, стабилизируют поведение в поворотах." },
           { title: "Колодки HAWK HP+", description: "Прямая замена стоковых колодок с лучшим прикусом." },
           { title: "Тормоза от RX-8", description: "Больший диск/суппорт; требуются 17″ диски." },
@@ -32,6 +31,10 @@ const content = {
       service: {
         intro: "Регламент и расходники для Mazda MX-5 NC (моторы 1.8 и 2.0).",
         tables: [
+          { title: "Двигатели", columns: ["Двигатель", "Объём", "Мощность"], rows: [
+            ["MZR 1.8 (LF)", "1798 см³", "126 л.с."],
+            ["MZR 2.0 (LF-VE)", "1999 см³", "160 л.с."],
+          ]},
           { title: "Моторное масло", columns: ["Параметр", "Значение"], rows: [
             ["Тип", "5W-30 или 5W-40"],
             ["Объём (2.0)", "~4.5 л"], ["Объём (1.8)", "~4.2 л"],
@@ -61,8 +64,7 @@ const content = {
           ]},
           { title: "Колёса и резина", columns: ["Параметр", "Значение"], rows: [
             ["Резина (база, 16″)", "205/50 R16"],
-            ["Резина (Sport, 17″)", "205/45 R17"],
-            ["Резина (шире, не сток)", "215/45 R17 или 225/45 R17 — не сток, но влезает и активно используется"],
+            ["Резина (Sport, 17″)", "205/45 R17 (шире, не сток: 215/45 или 225/45 R17 — влезает и активно используется)"],
             ["Диски", "16×6.5J / 17×7J"],
             ["Разболтовка (PCD)", "5×114.3"],
             ["Ступичное отверстие", "67.1 мм"],
@@ -148,7 +150,6 @@ const content = {
         ],
       },
       links: [
-        { title: "NCpedia", url: "https://ncpedia.ru/", description: "Русскоязычная база знаний по MX-5 NC — FAQ, обслуживание, доработки." },
         { title: "Drive2 — Mazda MX-5 NC", url: "https://www.drive2.ru/experience/mazda/mx5/", description: "Бортжурналы и опыт владельцев." },
         { title: "MX-5 Miata Forum (miata.net)", url: "https://forum.miata.net/", description: "Крупнейший англоязычный форум по всем поколениям." },
         { title: "MX5things", url: "https://www.mx5things.com/", description: "Англоязычные руководства и каталоги запчастей." },
@@ -157,9 +158,7 @@ const content = {
         { title: "Good-Win Racing", url: "https://www.good-win-racing.com/", description: "США — запчасти и тюнинг для всех поколений MX-5." },
         { title: "IL Motorsport", url: "https://www.ilmotorsport.de/en/", description: "Германия — крупный европейский магазин запчастей MX-5." },
         { title: "Flyin' Miata", url: "https://www.flyinmiata.com/", description: "США — подвеска, тормоза, турбо- и компрессор-киты." },
-        { title: "AWR Racing", url: "https://store.awrracing.com/", description: "Performance-запчасти и комплектующие." },
         { title: "Racing Beat", url: "http://www.racingbeat.com/", description: "США — выхлоп, подвеска, классические доработки." },
-        { title: "BBR GTI", url: "https://bbrgti.com/", description: "Великобритания — тюнинг и турбо-киты для MX-5." },
         { title: "Fab9 Tuning", url: "https://fab9tuning.com/", description: "США — запчасти и аксессуары для MX-5." },
         { title: "Moss Miata", url: "https://mossmiata.com/", description: "США — запчасти, расходники и реставрация." },
       ],
@@ -186,11 +185,10 @@ const content = {
         mods: [
           { title: "ECU flash (RomDrop)", url: "https://github.com/speepsio/romdrop", description: "Open-source reflash for the MX-5 NC ECU: fuel/timing tweaks, intake flapper delete and more. <a href='https://docs.google.com/document/d/1b4rhyg6aVLKPjBcbVLuTv8BVeTrC8zoHCeKqxaaMyYw' target='_blank' rel='noopener'>Flashing guide</a>." },
           { title: "2.5 L5-VE swap", url: "https://nasaspeed.news/tech/engine/as-complete-as-possible-how-to-do-an-mx-5-2-5-swap/", description: "Fit the 2.5 L5-VE (Mazda3/6, Ford) in place of the 2.0 — same MZR family. ~+30% torque (~167 vs 139 lb-ft), N/A tune to ~200 hp. Transfer the 2.0 oil pan, mount arms and crank pulley; ECU must be retuned. Stock clutch fits." },
-          { title: "Exhaust (header + cat-back)", description: "Full exhaust adds ~+10–15 hp and sheds weight." },
+          { title: "Performance tyres", description: "Yokohama Advan A052, Michelin Pilot Sport 4/5 — biggest handling gain per cost." },
           { title: "Lightweight 17″ wheels", description: "Stock wheels are heavy; light 17×7–8 (often RX-7/RX-8) noticeably sharpen response." },
-          { title: "Performance tyres", description: "Yokohama AD08R, Hankook RS4 — biggest handling gain per cost." },
-          { title: "Coilovers / suspension", description: "Replace the soft stock geometry with a track setup (KONI, Bilstein, coilovers)." },
-          { title: "Polyurethane bushings", description: "Increase rigidity and precision of suspension response." },
+          { title: "Exhaust (header + cat-back)", description: "Full exhaust adds ~+10–15 hp and sheds weight." },
+          { title: "Coilovers / suspension", description: "Replace the soft stock suspension with adjustable units. By budget/quality: Öhlins > AST > BC Racing." },
           { title: "Chassis braces", description: "Reduce chassis flex, stabilise cornering behaviour." },
           { title: "HAWK HP+ pads", description: "Direct drop-in upgrade over stock pads." },
           { title: "RX-8 brakes", description: "Larger rotor/caliper; requires 17″ wheels." },
@@ -201,6 +199,10 @@ const content = {
       service: {
         intro: "Maintenance and consumables for the Mazda MX-5 NC (1.8 and 2.0 engines).",
         tables: [
+          { title: "Engines", columns: ["Engine", "Displacement", "Power"], rows: [
+            ["MZR 1.8 (LF)", "1798 cc", "126 hp"],
+            ["MZR 2.0 (LF-VE)", "1999 cc", "160 hp"],
+          ]},
           { title: "Engine oil", columns: ["Parameter", "Value"], rows: [
             ["Type", "5W-30 or 5W-40"],
             ["Capacity (2.0)", "~4.5 L"], ["Capacity (1.8)", "~4.2 L"],
@@ -230,8 +232,7 @@ const content = {
           ]},
           { title: "Wheels & tyres", columns: ["Parameter", "Value"], rows: [
             ["Tyres (base, 16″)", "205/50 R16"],
-            ["Tyres (Sport, 17″)", "205/45 R17"],
-            ["Tyres (wider, non-stock)", "215/45 R17 or 225/45 R17 — non-stock but fits and widely used"],
+            ["Tyres (Sport, 17″)", "205/45 R17 (wider, non-stock: 215/45 or 225/45 R17 — fits and widely used)"],
             ["Wheels", "16×6.5J / 17×7J"],
             ["Bolt pattern (PCD)", "5×114.3"],
             ["Centre bore", "67.1 mm"],
@@ -317,7 +318,6 @@ const content = {
         ],
       },
       links: [
-        { title: "NCpedia", url: "https://ncpedia.ru/", description: "Russian MX-5 NC knowledge base — FAQ, maintenance, mods." },
         { title: "Drive2 — Mazda MX-5 NC", url: "https://www.drive2.ru/experience/mazda/mx5/", description: "Owner logs and real-world experience (Russian)." },
         { title: "MX-5 Miata Forum (miata.net)", url: "https://forum.miata.net/", description: "The largest English-language forum for all generations." },
         { title: "MX5things", url: "https://www.mx5things.com/", description: "English guides and parts catalogues." },
@@ -326,9 +326,7 @@ const content = {
         { title: "Good-Win Racing", url: "https://www.good-win-racing.com/", description: "USA — parts and tuning for all MX-5 generations." },
         { title: "IL Motorsport", url: "https://www.ilmotorsport.de/en/", description: "Germany — large European MX-5 parts shop." },
         { title: "Flyin' Miata", url: "https://www.flyinmiata.com/", description: "USA — suspension, brakes, turbo & supercharger kits." },
-        { title: "AWR Racing", url: "https://store.awrracing.com/", description: "Performance parts and components." },
         { title: "Racing Beat", url: "http://www.racingbeat.com/", description: "USA — exhaust, suspension, classic upgrades." },
-        { title: "BBR GTI", url: "https://bbrgti.com/", description: "UK — tuning and turbo kits for the MX-5." },
         { title: "Fab9 Tuning", url: "https://fab9tuning.com/", description: "USA — MX-5 parts and accessories." },
         { title: "Moss Miata", url: "https://mossmiata.com/", description: "USA — parts, consumables and restoration." },
       ],
@@ -342,15 +340,12 @@ const content = {
   nd: {
     ru: {
       faq: [
-        { q: "Какие двигатели у ND?", a: "Бензиновые атмосферные <a href='https://ru.wikipedia.org/wiki/SkyActiv' target='_blank' rel='noopener'>Skyactiv-G</a>: 1.5 (131 л.с.) и 2.0 (160 л.с. на ND1, 184 л.с. на ND2 с 2019 г.)." },
-        { q: "Чем отличаются ND1 и ND2?", a: "ND1 (2016–2018) и ND2 (2019–2023+). На ND2 мотор 2.0 получил 184 л.с., поднятые обороты, телескопическую регулировку руля и доработки. ND2 в целом считается чуть надёжнее." },
-        { q: "Что нового в ND3 (рестайлинг 2024)?", a: "Обновление 2024 г.: асимметричный самоблок (только МКПП), режим стабилизации DSC-Track, перенастроенный электроусилитель руля, мультимедиа 8.8″ (USB-C, беспроводной CarPlay/Android Auto), радарный круиз-контроль, новые LED-фары и фонари, новый блок управления (PCU). KPC появился ещё на ND2.5 (2022)." },
+        { q: "Чем отличаются ND1, ND2 и ND3?", a: "<b>ND1 (2016–2018)</b> и <b>ND2 (2019–2023+)</b>: на ND2 мотор 2.0 получил 184 л.с., поднятые обороты, телескопическую регулировку руля и доработки — ND2 в целом считается чуть надёжнее. <b>ND3 (рестайлинг 2024)</b>: асимметричный самоблок (только МКПП), режим стабилизации DSC-Track, перенастроенный электроусилитель руля, мультимедиа 8.8″ (USB-C, беспроводной CarPlay/Android Auto), радарный круиз-контроль, новые LED-фары и фонари, новый блок управления (PCU). KPC появился ещё на ND2.5 (2022)." },
         { q: "Brembo и не-Brembo тормоза — в чём разница?", a: "Передний Brembo-суппорт — 4-поршневой (входит в пакет BBS/Brembo/Recaro, штатно на RF Club); у не-Brembo — однопоршневой. Диаметр переднего диска одинаковый — 280 мм (на 2.0), отличается только конструкция вентиляции. У 1.5 диски меньше — 258 мм спереди. Гоночный кит BBR — 310 мм." },
         { q: "Что такое KPC (Kinematic Posture Control)?", a: "Штатная система с 2022 г. (ND2.5): в повороте кратковременно подтормаживает внутреннее заднее колесо, снижая крен и стабилизируя кузов без жёстких стабилизаторов. Реализована программно, доработок не требует." },
         { q: "Что такое RF?", a: "Retractable Fastback — версия с жёсткой складной крышей в стиле «тарга», в отличие от мягкого верха (soft-top)." },
         { q: "Какой мотор выбрать — 1.5 или 2.0?", a: "1.5 — очень отзывчивый и любит обороты. 2.0 ND1 делил коробку с 1.5 и считается менее удачным; 2.0 ND2 (184 л.с.) получил свою коробку. Рекомендуют 1.5 либо 2.0 ND2, а 2.0 ND1 — избегать." },
-        { q: "Проблемы с коробкой передач", a: "На ранних ND (2015/2016) встречался брак термообработки шестерён 2-й и 3-й передач — внезапный выход из строя, менялось по гарантии. Также возможен износ синхронизаторов 2-й/3-й передач — слушайте хруст при тест-драйве." },
-        { q: "Коррозия кузова", a: "У ND слабая заводская антикоррозийная обработка арок, порогов и полостей. Без дополнительной обработки арки и пороги начинают ржаветь, особенно при зимней эксплуатации." },
+        { q: "Проблемы с коробкой передач", a: "На ранних ND (2015/2016) встречался брак термообработки шестерён 2-й и 3-й передач — внезапный выход из строя, менялось по гарантии. Также возможен износ синхронизаторов 2-й/3-й передач — слушайте хруст при тест-драйве. Проблемы с коробкой встречаются не только на ранних машинах — есть сообщения и о моделях вплоть до 2019, 2020, 2021 и 2022 годов." },
         { q: "Стук в задней подвеске", a: "На ранних ND1 — стук сзади из-за того, что верхние витки пружины бились друг о друга на больших неровностях. Mazda устранила это резиновыми проставками между витками." },
         { q: "Износ кожи сидений", a: "Кожаные сиденья на ND склонны к трещинам и потёртостям на боковинах уже при небольшом пробеге — качество кожи среднее." },
         { q: "Протирается мягкая крыша", a: "Мягкий верх на многих машинах трётся о рычаги механизма и повреждает ткань из-за избыточных производственных допусков." },
@@ -359,15 +354,14 @@ const content = {
         intro: "Популярные доработки ND. Собрано из открытых источников.",
         mods: [
           { title: "Прошивка ЭБУ (EcuTek / VersaTuner)", description: "Stage 1: +10–12 л.с.; Stage 2 (95+): +25–30 л.с. Нужна, чтобы реализовать отдачу от любых bolt-on. Турбо-прошивка BBR доступна только для ND1 (до 2019)." },
-          { title: "Компрессор Edelbrock E-Force", description: "Самый популярный наддув: ~128 → ~198 л.с. на колёсах (+70), ~0.75 бар, ротор Eaton Gen VI. Есть версия с прошивкой EcuTek." },
           { title: "Турбо Flyin' Miata / BBR", description: "+60 л.с. и +60 lb-ft; только ND1 (2016–2018), идёт с перепрошивкой ЭБУ." },
           { title: "Холодный впуск", description: "Сам по себе даёт немного; нужен для Stage 2." },
           { title: "Выхлоп / хедер", description: "Axle-back (HKS, GReddy) — звук; хедер добавляет верхов; максимум — вместе с прошивкой." },
-          { title: "Койловеры", description: "KW Variant 3 и др. — лучший прирост в управляемости, регулировка высоты и демпфирования." },
+          { title: "Койловеры", description: "Лучший прирост в управляемости, регулировка высоты и демпфирования. По бюджету/качеству: Öhlins > AST > BC Racing." },
           { title: "Стабилизаторы Whiteline", description: "Меньше кренов, острее реакция на руль; стыкуются с койловерами." },
           { title: "Большие тормоза", description: "StopTech Trophy, Wilwood — больше дисков/поршней, лучше отвод тепла для трека." },
           { title: "Лёгкие диски (4×100)", description: "RAYS 57DR, Enkei RPF1, Buddy Club — 17″ под разболтовку 4×100, улучшают отзывчивость." },
-          { title: "Короткоходная кулиса", description: "CravenSpeed / Torque Solution — короче ход (~−30%), точнее переключения." },
+          { title: "Спортивная резина", description: "Yokohama Advan A052, Michelin Pilot Sport 4/5 — наибольший прирост в управляемости на единицу затрат." },
         ],
       },
       service: {
@@ -404,7 +398,7 @@ const content = {
           ]},
           { title: "Тормоза, антифриз и щётки", columns: ["Параметр", "Значение"], rows: [
             ["Тормозная жидкость", "DOT 3 или DOT 4, замена раз в 2 года"],
-            ["Антифриз", "Mazda FL22 Long Life, ~6 л"],
+            ["Антифриз", "Mazda FL22 Long Life, ~6 л; допустим аналог G12+"],
             ["Щётки (водитель / пассажир)", "450 мм (18″) / 450 мм (18″)"],
           ]},
         ],
@@ -412,16 +406,13 @@ const content = {
       links: [
         { title: "MX-5 Miata Forum (miata.net)", url: "https://forum.miata.net/", description: "Крупнейший форум, большой раздел по ND." },
         { title: "Mazda Owner's Manual (ND)", url: "https://owners-manual.mazda.com/gen/en/mx-5/", description: "Официальные руководства владельца по годам." },
-        { title: "r/Miata", url: "https://www.reddit.com/r/Miata/", description: "Активное сообщество владельцев на Reddit." },
-        { title: "Drive2 — Mazda MX-5 ND", url: "https://www.drive2.ru/experience/mazda/mx5/", description: "Бортжурналы владельцев (русскоязычные)." },
+        { title: "Hexorcism — MX-5 ND (16ND)", url: "https://www.hexorcism.com/16ND/", description: "Service Manual и каталог запчастей (Part Catalogue) для ND." },
       ],
       shops: [
         { title: "Good-Win Racing", url: "https://www.good-win-racing.com/", description: "США — запчасти и тюнинг для всех поколений MX-5." },
         { title: "IL Motorsport", url: "https://www.ilmotorsport.de/en/", description: "Германия — крупный европейский магазин запчастей MX-5." },
         { title: "Flyin' Miata", url: "https://www.flyinmiata.com/", description: "США — подвеска, тормоза, турбо- и компрессор-киты." },
-        { title: "AWR Racing", url: "https://store.awrracing.com/", description: "Performance-запчасти и комплектующие." },
         { title: "Racing Beat", url: "http://www.racingbeat.com/", description: "США — выхлоп, подвеска, классические доработки." },
-        { title: "BBR GTI", url: "https://bbrgti.com/", description: "Великобритания — тюнинг и турбо-киты для MX-5." },
         { title: "Fab9 Tuning", url: "https://fab9tuning.com/", description: "США — запчасти и аксессуары для MX-5." },
         { title: "Moss Miata", url: "https://mossmiata.com/", description: "США — запчасти, расходники и реставрация." },
       ],
@@ -433,15 +424,12 @@ const content = {
     },
     en: {
       faq: [
-        { q: "Which engines does the ND have?", a: "Naturally aspirated <a href='https://en.wikipedia.org/wiki/Mazda_Skyactiv-G_engine' target='_blank' rel='noopener'>Skyactiv-G</a> petrol engines: 1.5 (131 hp) and 2.0 (160 hp on ND1, 184 hp on ND2 from 2019)." },
-        { q: "ND1 vs ND2 — what's the difference?", a: "ND1 (2016–2018) and ND2 (2019–2023+). The ND2 2.0 gained 184 hp, a higher redline, telescoping steering and other tweaks. The ND2 is generally considered slightly more reliable." },
-        { q: "What's new in the ND3 (2024 refresh)?", a: "2024 update: asymmetric LSD (manual only), DSC-Track stability mode, retuned electric power steering, 8.8″ infotainment (USB-C, wireless CarPlay/Android Auto), radar cruise control, new LED headlights/taillights and a new powertrain control unit. KPC arrived earlier on the ND2.5 (2022)." },
+        { q: "ND1 vs ND2 vs ND3 — what's the difference?", a: "<b>ND1 (2016–2018)</b> and <b>ND2 (2019–2023+)</b>: the ND2 2.0 gained 184 hp, a higher redline, telescoping steering and other tweaks — generally considered slightly more reliable. <b>ND3 (2024 refresh)</b>: asymmetric LSD (manual only), DSC-Track stability mode, retuned electric power steering, 8.8″ infotainment (USB-C, wireless CarPlay/Android Auto), radar cruise control, new LED headlights/taillights and a new powertrain control unit. KPC arrived earlier on the ND2.5 (2022)." },
         { q: "Brembo vs non-Brembo brakes — what's the difference?", a: "The Brembo front caliper is a 4-piston fixed unit (part of the BBS/Brembo/Recaro package, standard on RF Club); non-Brembo is single-piston. Front rotor diameter is the same — 280 mm (on the 2.0); only the internal vane design differs. The 1.5 uses smaller 258 mm front rotors. The racing BBR kit is 310 mm." },
         { q: "What is KPC (Kinematic Posture Control)?", a: "A factory system since 2022 (ND2.5): mid-corner it briefly brakes the inside rear wheel, reducing body roll and settling the car without stiffer sway bars. Software-based — needs no modification." },
         { q: "What is the RF?", a: "Retractable Fastback — a targa-style power hard top, as opposed to the soft top." },
         { q: "Which engine — 1.5 or 2.0?", a: "The 1.5 is eager and loves revs. The ND1 2.0 shared the 1.5's gearbox and is the weaker pick; the ND2 2.0 (184 hp) got its own. Buy the 1.5 or the ND2 2.0; avoid the ND1 2.0." },
-        { q: "Gearbox problems", a: "Early ND (2015/2016) had faulty heat treatment on 2nd and 3rd gear teeth — sudden failure, replaced under warranty. Worn 2nd/3rd synchros are also possible; listen for grinding on a test drive." },
-        { q: "Body corrosion", a: "The ND has minimal factory cavity protection or wheel-arch underseal. Without aftermarket treatment, arches, sills and cavities can corrode — especially on winter-driven cars." },
+        { q: "Gearbox problems", a: "Early ND (2015/2016) had faulty heat treatment on 2nd and 3rd gear teeth — sudden failure, replaced under warranty. Worn 2nd/3rd synchros are also possible; listen for grinding on a test drive. These gearbox issues aren't limited to the earliest cars — they're also reported on models up to 2019, 2020, 2021 and 2022." },
         { q: "Knock from the rear suspension", a: "Early ND1 cars had a rear clunk caused by the top coils of the spring hitting each other over big bumps. Mazda fixed it with rubber insulators between the coils." },
         { q: "Seat leather wear", a: "ND leather seats tend to crack and scuff on the bolsters at low mileage — leather quality is considered below average." },
         { q: "Soft top chafing", a: "On many cars the soft top rubs against the mechanism arms and damages the fabric, due to wide manufacturing tolerances." },
@@ -450,15 +438,14 @@ const content = {
         intro: "Popular ND modifications. Gathered from public sources.",
         mods: [
           { title: "ECU flash (EcuTek / VersaTuner)", description: "Stage 1: +10–12 hp; Stage 2 (91+ oct): +25–30 hp. Required to unlock gains from any bolt-on. BBR turbo tune is ND1-only (pre-2019)." },
-          { title: "Edelbrock E-Force supercharger", description: "Most popular forced induction: ~128 → ~198 whp (+70), ~11 psi, Eaton Gen VI rotor. EcuTek-tuned version available." },
           { title: "Flyin' Miata / BBR turbo", description: "+60 hp and +60 lb-ft; ND1 only (2016–2018), ships with an ECU reflash." },
           { title: "Cold air intake", description: "Modest on its own; needed for a Stage 2 tune." },
           { title: "Exhaust / header", description: "Axle-back (HKS, GReddy) for sound; a header adds top-end; best paired with a tune." },
-          { title: "Coilovers", description: "KW Variant 3 etc. — best handling gain, adjustable height and damping." },
+          { title: "Coilovers", description: "Best handling gain, adjustable height and damping. By budget/quality: Öhlins > AST > BC Racing." },
           { title: "Whiteline sway bars", description: "Less body roll, sharper turn-in; stack with coilovers." },
           { title: "Big brake kit", description: "StopTech Trophy, Wilwood — bigger rotors/pistons, better heat dissipation for track." },
           { title: "Lightweight wheels (4×100)", description: "RAYS 57DR, Enkei RPF1, Buddy Club — 17″ in 4×100, sharpen response." },
-          { title: "Short shifter", description: "CravenSpeed / Torque Solution — ~30% shorter throw, more precise shifts." },
+          { title: "Performance tyres", description: "Yokohama Advan A052, Michelin Pilot Sport 4/5 — biggest handling gain per cost." },
         ],
       },
       service: {
@@ -495,7 +482,7 @@ const content = {
           ]},
           { title: "Brakes, coolant & wipers", columns: ["Parameter", "Value"], rows: [
             ["Brake fluid", "DOT 3 or DOT 4, replace every 2 years"],
-            ["Coolant", "Mazda FL22 Long Life, ~6 L"],
+            ["Coolant", "Mazda FL22 Long Life, ~6 L; G12+ analog acceptable"],
             ["Wipers (driver / passenger)", "450 mm (18″) / 450 mm (18″)"],
           ]},
         ],
@@ -503,16 +490,13 @@ const content = {
       links: [
         { title: "MX-5 Miata Forum (miata.net)", url: "https://forum.miata.net/", description: "The largest forum, with a big ND section." },
         { title: "Mazda Owner's Manual (ND)", url: "https://owners-manual.mazda.com/gen/en/mx-5/", description: "Official owner's manuals by model year." },
-        { title: "r/Miata", url: "https://www.reddit.com/r/Miata/", description: "Active owner community on Reddit." },
-        { title: "Drive2 — Mazda MX-5 ND", url: "https://www.drive2.ru/experience/mazda/mx5/", description: "Owner logs (Russian)." },
+        { title: "Hexorcism — MX-5 ND (16ND)", url: "https://www.hexorcism.com/16ND/", description: "Service Manual and Part Catalogue for the ND." },
       ],
       shops: [
         { title: "Good-Win Racing", url: "https://www.good-win-racing.com/", description: "USA — parts and tuning for all MX-5 generations." },
         { title: "IL Motorsport", url: "https://www.ilmotorsport.de/en/", description: "Germany — large European MX-5 parts shop." },
         { title: "Flyin' Miata", url: "https://www.flyinmiata.com/", description: "USA — suspension, brakes, turbo & supercharger kits." },
-        { title: "AWR Racing", url: "https://store.awrracing.com/", description: "Performance parts and components." },
         { title: "Racing Beat", url: "http://www.racingbeat.com/", description: "USA — exhaust, suspension, classic upgrades." },
-        { title: "BBR GTI", url: "https://bbrgti.com/", description: "UK — tuning and turbo kits for the MX-5." },
         { title: "Fab9 Tuning", url: "https://fab9tuning.com/", description: "USA — MX-5 parts and accessories." },
         { title: "Moss Miata", url: "https://mossmiata.com/", description: "USA — parts, consumables and restoration." },
       ],

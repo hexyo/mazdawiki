@@ -25,7 +25,8 @@ function syncActive() {
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) =>
   ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
-const ICONS = { service: "📋", parts: "🔧", tuning: "🛠️", shops: "🛒", links: "🔗", manuals: "📚", faq: "⁉️" };
+const ICONS = { service: "🔧", parts: "🔩", tuning: "🏁", shops: "🛒", links: "🔗", manuals: "📖", faq: "❓" };
+const TAGS = { service: "MAINTENANCE", parts: "PART NUMBERS", tuning: "TUNING", shops: "SHOPS", links: "LINKS", manuals: "MANUALS", faq: "FAQ" };
 const ORDER = ["service", "parts", "tuning", "shops", "links", "manuals", "faq"];
 
 function hasSection(c, k) {
@@ -35,19 +36,44 @@ function hasSection(c, k) {
   return (c[k] || []).length > 0; // shops, links, manuals, faq
 }
 
+function visibleSections(c) {
+  return ORDER.filter((k) => hasSection(c, k));
+}
+
 function renderNav(t, c) {
-  return ORDER.filter((k) => hasSection(c, k))
-    .map((k) => `<a href="#${k}"><span class="nav-ic">${ICONS[k]}</span>${esc(t.nav[k])}</a>`).join("");
+  return visibleSections(c)
+    .map((k) => `<a href="#${k}" data-tab="${k}"><span class="nav-ic">${ICONS[k]}</span>${esc(t.nav[k])}</a>`).join("");
 }
 
 function sectionHead(k, t) {
-  return `<h2><span class="sec-ic">${ICONS[k]}</span>${esc(t.sections[k])}</h2>`;
+  return `<div class="sec-head">
+      <div class="sec-tag">// ${TAGS[k]}</div>
+      <h2><span class="sec-ic">${ICONS[k]}</span>${esc(t.sections[k])}</h2>
+    </div>`;
 }
 
-function tableHtml(tb) {
+// A titled spec card wrapping a multi-column table.
+function specCard(tb) {
   const head = `<tr>${tb.columns.map((c) => `<th>${esc(c)}</th>`).join("")}</tr>`;
   const rows = (tb.rows || []).map((r) => `<tr>${r.map((c) => `<td>${esc(c)}</td>`).join("")}</tr>`).join("");
-  return `<h3>${esc(tb.title)}</h3><div class="table-wrap"><table><thead>${head}</thead><tbody>${rows}</tbody></table></div>`;
+  return `<div class="spec-card">
+      <div class="spec-cardhead"><span class="dot"></span>${esc(tb.title)}</div>
+      <div class="table-wrap"><table><thead>${head}</thead><tbody>${rows}</tbody></table></div>
+    </div>`;
+}
+
+function renderHero(t) {
+  const gen = state.body.toUpperCase();
+  const h = t.hero;
+  const img = state.body === "nd" ? "assets/img/nd_header.png" : "assets/img/nc_header.png";
+  return `<section class="hero" id="top" style="--hero-img:url('${img}')">
+      <span class="hero-watermark" aria-hidden="true">${gen}</span>
+      <div class="hero-inner">
+        <div class="hero-kicker">${esc(h.kicker)}</div>
+        <h1 class="hero-title">Mazda MX-5 ${gen}</h1>
+        <p class="hero-sub">${esc(h.sub[state.body])}</p>
+      </div>
+    </section>`;
 }
 
 function renderFaq(items = [], t) {
@@ -59,17 +85,23 @@ function renderFaq(items = [], t) {
 
 function renderService(data = {}, t) {
   const intro = data.intro ? `<p class="intro">${esc(data.intro)}</p>` : "";
-  const tables = (data.tables || []).map(tableHtml).join("");
+  const tables = (data.tables || []).map(specCard).join("");
   return `<section id="service">${sectionHead("service", t)}${intro}${tables}</section>`;
 }
 
 function renderParts(data = {}, t) {
   const tables = (data.tables || []);
   if (!tables.length) return "";
-  const body = tables.map(tableHtml).join("");
-  return `<section id="parts"><details class="parts-block">
-      <summary><span class="sec-ic">${ICONS.parts}</span>${esc(t.sections.parts)}<span class="parts-hint">${esc(t.partsHint)}</span></summary>
-      <div class="parts-body">${body}</div></details></section>`;
+  const body = tables.map(specCard).join("");
+  return `<section id="parts">
+      <details class="parts-block">
+        <summary>
+          <div class="sec-tag">// ${TAGS.parts}</div>
+          <span class="summary-title"><span class="sec-ic">${ICONS.parts}</span>${esc(t.sections.parts)}</span>
+          <span class="parts-hint">${esc(t.partsHint)}</span>
+        </summary>
+        <div class="parts-body">${body}</div>
+      </details></section>`;
 }
 
 function renderLinks(items = [], t) {
@@ -113,16 +145,34 @@ function renderTuning(data = {}, t) {
   return `<section id="tuning">${sectionHead("tuning", t)}${intro}<div class="grid">${cards}</div></section>`;
 }
 
+let spy = null;
+function setupScrollSpy() {
+  if (spy) spy.disconnect();
+  const links = Array.from(document.querySelectorAll(".tabs a"));
+  const byId = new Map(links.map((a) => [a.dataset.tab, a]));
+  const sections = Array.from(document.querySelectorAll("main section[id]"));
+  const setActive = (id) => links.forEach((a) => a.classList.toggle("active", a.dataset.tab === id));
+  if (links[0]) setActive(links[0].dataset.tab);
+  spy = new IntersectionObserver((entries) => {
+    const visible = entries.filter((e) => e.isIntersecting)
+      .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+    if (visible[0]) { const a = byId.get(visible[0].target.id); if (a) setActive(visible[0].target.id); }
+  }, { rootMargin: "-140px 0px -65% 0px", threshold: 0 });
+  sections.forEach((s) => spy.observe(s));
+}
+
 function render() {
   syncActive();
   const t = ui[state.lang];
   const c = (content[state.body] && content[state.body][state.lang]) || {};
   document.getElementById("mainnav").innerHTML = renderNav(t, c);
-  document.getElementById("tagline").textContent = t.tagline;
-  document.getElementById("foot-note").textContent = t.footer;
+  document.getElementById("hero").innerHTML = renderHero(t);
+  document.getElementById("foot-left").textContent = `MX-5 Wiki · ${state.body.toUpperCase()} · ${state.lang.toUpperCase()}`;
+  document.getElementById("foot-right").textContent = t.footerRight;
   document.getElementById("app").innerHTML =
     renderService(c.service, t) + renderParts(c.parts, t) + renderTuning(c.tuning, t) + renderShops(c.shops, t) +
     renderLinks(c.links, t) + renderManuals(c.manuals, t) + renderFaq(c.faq, t);
+  setupScrollSpy();
 }
 
 document.getElementById("body-switcher").addEventListener("click", (e) => {
