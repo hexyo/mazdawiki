@@ -45,6 +45,7 @@ const content = {
           { title: "Колёса и резина", columns: ["Параметр", "Значение"], rows: [
             ["Резина (база, 16″)", "205/50 R16"],
             ["Резина (Sport, 17″)", "205/45 R17"],
+            ["Резина (шире, не сток)", "215/45 R17 или 225/45 R17 — не сток, но влезает и активно используется"],
             ["Диски", "16×6.5J / 17×7J"],
             ["Разболтовка (PCD)", "5×114.3"],
             ["Ступичное отверстие", "67.1 мм"],
@@ -115,6 +116,7 @@ const content = {
           { title: "Wheels & tyres", columns: ["Parameter", "Value"], rows: [
             ["Tyres (base, 16″)", "205/50 R16"],
             ["Tyres (Sport, 17″)", "205/45 R17"],
+            ["Tyres (wider, non-stock)", "215/45 R17 or 225/45 R17 — non-stock but fits and widely used"],
             ["Wheels", "16×6.5J / 17×7J"],
             ["Bolt pattern (PCD)", "5×114.3"],
             ["Centre bore", "67.1 mm"],
@@ -175,6 +177,7 @@ const content = {
           { title: "Колёса и резина", columns: ["Параметр", "Значение"], rows: [
             ["Резина (1.5, 16″)", "195/50 R16"],
             ["Резина (2.0/Sport, 17″)", "205/45 R17"],
+            ["Резина (шире, не сток)", "215/45 R17 или 225/45 R17 — не сток, но влезает и активно используется"],
             ["Диски", "16×6.5J / 17×7J"],
             ["Разболтовка (PCD)", "4×100"],
             ["Ступичное отверстие", "54.1 мм"],
@@ -234,6 +237,7 @@ const content = {
           { title: "Wheels & tyres", columns: ["Parameter", "Value"], rows: [
             ["Tyres (1.5, 16″)", "195/50 R16"],
             ["Tyres (2.0/Sport, 17″)", "205/45 R17"],
+            ["Tyres (wider, non-stock)", "215/45 R17 or 225/45 R17 — non-stock but fits and widely used"],
             ["Wheels", "16×6.5J / 17×7J"],
             ["Bolt pattern (PCD)", "4×100"],
             ["Centre bore", "54.1 mm"],

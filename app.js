@@ -40,7 +40,7 @@ function renderFaq(items = [], t) {
   const body = items.map((it) =>
     `<details class="faq" open><summary>${esc(it.q)}</summary><div class="faq-a">${it.a}</div></details>`
   ).join("");
-  return `<section id="faq">${sectionHead("faq", t)}${body}</section>`;
+  return `<section id="faq">${sectionHead("faq", t)}<div class="faq-grid">${body}</div></section>`;
 }
 
 function renderService(data = {}, t) {
