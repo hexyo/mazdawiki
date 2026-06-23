@@ -76,6 +76,7 @@ function render() {
   const t = ui[state.lang];
   const c = (content[state.body] && content[state.body][state.lang]) || {};
   document.getElementById("mainnav").innerHTML = renderNav(t);
+  document.getElementById("tagline").textContent = t.tagline;
   document.getElementById("foot-note").textContent = t.footer;
   document.getElementById("app").innerHTML =
     renderFaq(c.faq, t) + renderService(c.service, t) + renderLinks(c.links, t) + renderManuals(c.manuals, t);
