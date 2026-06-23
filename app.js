@@ -25,16 +25,22 @@ function syncActive() {
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) =>
   ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
+const ICONS = { faq: "⁉️", service: "📋", links: "🔗", manuals: "📚" };
+
 function renderNav(t) {
   return ["faq", "service", "links", "manuals"]
-    .map((k) => `<a href="#${k}">${esc(t.nav[k])}</a>`).join("");
+    .map((k) => `<a href="#${k}"><span class="nav-ic">${ICONS[k]}</span>${esc(t.nav[k])}</a>`).join("");
+}
+
+function sectionHead(k, t) {
+  return `<h2><span class="sec-ic">${ICONS[k]}</span>${esc(t.sections[k])}</h2>`;
 }
 
 function renderFaq(items = [], t) {
   const body = items.map((it) =>
-    `<details class="faq"><summary>${esc(it.q)}</summary><div class="faq-a">${it.a}</div></details>`
+    `<details class="faq" open><summary>${esc(it.q)}</summary><div class="faq-a">${it.a}</div></details>`
   ).join("");
-  return `<section id="faq"><h2>${esc(t.sections.faq)}</h2>${body}</section>`;
+  return `<section id="faq">${sectionHead("faq", t)}${body}</section>`;
 }
 
 function renderService(data = {}, t) {
@@ -44,7 +50,7 @@ function renderService(data = {}, t) {
     const rows = tb.rows.map((r) => `<tr>${r.map((c) => `<td>${esc(c)}</td>`).join("")}</tr>`).join("");
     return `<h3>${esc(tb.title)}</h3><div class="table-wrap"><table><thead>${head}</thead><tbody>${rows}</tbody></table></div>`;
   }).join("");
-  return `<section id="service"><h2>${esc(t.sections.service)}</h2>${intro}${tables}</section>`;
+  return `<section id="service">${sectionHead("service", t)}${intro}${tables}</section>`;
 }
 
 function renderLinks(items = [], t) {
@@ -53,7 +59,7 @@ function renderLinks(items = [], t) {
        <div class="card-title">${esc(l.title)} <span class="ext">${esc(t.externalNote)}</span></div>
        <div class="card-desc">${esc(l.description)}</div></a>`
   ).join("");
-  return `<section id="links"><h2>${esc(t.sections.links)}</h2><div class="grid">${cards}</div></section>`;
+  return `<section id="links">${sectionHead("links", t)}<div class="grid">${cards}</div></section>`;
 }
 
 function renderManuals(items = [], t) {
@@ -65,7 +71,7 @@ function renderManuals(items = [], t) {
       ? `<div class="card manual soon">${inner}</div>`
       : `<a class="card manual" href="${esc(m.url)}" target="_blank" rel="noopener">${inner}</a>`;
   }).join("");
-  return `<section id="manuals"><h2>${esc(t.sections.manuals)}</h2><div class="grid">${cards}</div></section>`;
+  return `<section id="manuals">${sectionHead("manuals", t)}<div class="grid">${cards}</div></section>`;
 }
 
 function render() {
