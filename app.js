@@ -25,10 +25,11 @@ function syncActive() {
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) =>
   ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
-const ICONS = { faq: "⁉️", service: "📋", links: "🔗", manuals: "📚" };
+const ICONS = { service: "📋", tuning: "🛠️", shops: "🛒", links: "🔗", manuals: "📚", faq: "⁉️" };
+const ORDER = ["service", "tuning", "shops", "links", "manuals", "faq"];
 
 function renderNav(t) {
-  return ["service", "links", "manuals", "faq"]
+  return ORDER
     .map((k) => `<a href="#${k}"><span class="nav-ic">${ICONS[k]}</span>${esc(t.nav[k])}</a>`).join("");
 }
 
@@ -74,6 +75,26 @@ function renderManuals(items = [], t) {
   return `<section id="manuals">${sectionHead("manuals", t)}<div class="grid">${cards}</div></section>`;
 }
 
+function renderShops(items = [], t) {
+  const cards = items.map((s) =>
+    `<a class="card link" href="${esc(s.url)}" target="_blank" rel="noopener">
+       <div class="card-title">${esc(s.title)} <span class="ext">${esc(t.externalNote)}</span></div>
+       <div class="card-desc">${esc(s.description)}</div></a>`
+  ).join("");
+  return `<section id="shops">${sectionHead("shops", t)}<div class="grid">${cards}</div></section>`;
+}
+
+function renderTuning(data = {}, t) {
+  const intro = data.intro ? `<p class="intro">${esc(data.intro)}</p>` : "";
+  const cards = (data.mods || []).map((m) => {
+    const head = m.url
+      ? `<a class="card-title" href="${esc(m.url)}" target="_blank" rel="noopener">${esc(m.title)} <span class="ext">${esc(t.externalNote)}</span></a>`
+      : `<div class="card-title">${esc(m.title)}</div>`;
+    return `<div class="card">${head}<div class="card-desc">${m.description}</div></div>`;
+  }).join("");
+  return `<section id="tuning">${sectionHead("tuning", t)}${intro}<div class="grid">${cards}</div></section>`;
+}
+
 function render() {
   syncActive();
   const t = ui[state.lang];
@@ -82,7 +103,8 @@ function render() {
   document.getElementById("tagline").textContent = t.tagline;
   document.getElementById("foot-note").textContent = t.footer;
   document.getElementById("app").innerHTML =
-    renderService(c.service, t) + renderLinks(c.links, t) + renderManuals(c.manuals, t) + renderFaq(c.faq, t);
+    renderService(c.service, t) + renderTuning(c.tuning, t) + renderShops(c.shops, t) +
+    renderLinks(c.links, t) + renderManuals(c.manuals, t) + renderFaq(c.faq, t);
 }
 
 document.getElementById("body-switcher").addEventListener("click", (e) => {

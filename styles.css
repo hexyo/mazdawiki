@@ -63,16 +63,17 @@ h2{
 h3{font-size:16px;color:var(--text);margin:24px 0 8px;font-weight:700}
 .intro{color:var(--muted);margin:0 0 16px}
 
-/* ---------- FAQ (fixed cards) ---------- */
-.faq-grid{column-count:3;column-gap:14px}
+/* ---------- FAQ (fixed Q&A list) ---------- */
+.faq-grid{display:flex;flex-direction:column;gap:12px}
 .faq-card{
-  break-inside:avoid;-webkit-column-break-inside:avoid;
   background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
-  margin:0 0 14px;padding:14px 16px;
+  padding:16px 20px;
 }
-.faq-q{font-weight:700;font-size:14px;line-height:1.4;color:var(--text)}
-.faq-a{margin-top:9px;padding-top:9px;font-size:13.5px;color:#2b2f36;border-top:1px solid var(--border)}
+.faq-q{font-weight:700;font-size:15.5px;line-height:1.4;color:var(--text)}
+.faq-a{margin-top:10px;padding-top:10px;font-size:14.5px;color:#2b2f36;border-top:1px solid var(--border)}
 .faq-a b{color:var(--text)}
+.faq-a a,.card-desc a{color:var(--accent);text-decoration:none;font-weight:600}
+.faq-a a:hover,.card-desc a:hover{text-decoration:underline}
 
 /* ---------- Tables ---------- */
 .table-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:var(--radius);margin:8px 0 4px}
@@ -101,7 +102,6 @@ a.card:hover{border-color:var(--accent);box-shadow:0 6px 20px rgba(163,11,30,.08
 
 /* ---------- Responsive ---------- */
 @media(max-width:860px){
-  .faq-grid{column-count:2}
   .grid{grid-template-columns:repeat(2,1fr)}
 }
 @media(max-width:560px){
@@ -109,6 +109,5 @@ a.card:hover{border-color:var(--accent);box-shadow:0 6px 20px rgba(163,11,30,.08
   .brand{font-size:19px}
   main{padding:24px 16px 56px}
   h2{font-size:21px}
-  .faq-grid{column-count:1}
   .grid{grid-template-columns:1fr}
 }
